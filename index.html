@@ -54,7 +54,7 @@
   <body>
     <main>
       <h1>PaleoQuest</h1>
-      <p id="release-status" aria-live="polite">Завантажую актуальний реліз…</p>
+      <p id="release-status" aria-live="polite">Шукаю найновіший APK…</p>
       <div class="downloads" id="downloads"></div>
       <a class="secondary" href="https://github.com/kuric/paleolearner">Вихідний код проєкту</a>
     </main>
@@ -62,25 +62,43 @@
       const releaseStatus = document.querySelector("#release-status");
       const downloads = document.querySelector("#downloads");
 
-      fetch("https://api.github.com/repos/kuric/paleolearner/releases/latest")
+      const versionParts = (filename) =>
+        filename.match(/^paleo-quest-(\d+(?:\.\d+)*)\.apk$/)[1]
+          .split(".")
+          .map(Number);
+
+      fetch("https://api.github.com/repos/kuric/paleolearner/contents/release")
         .then((response) => {
           if (!response.ok) {
-            throw new Error("Не вдалося отримати інформацію про останній реліз.");
+            throw new Error("Не вдалося отримати список файлів збірки.");
           }
           return response.json();
         })
-        .then((release) => {
-          const apk = release.assets.find((asset) =>
-            /^paleo-quest-\d+(?:\.\d+)*\.apk$/.test(asset.name),
-          );
+        .then((files) => {
+          const apk = files
+            .filter(
+              (file) =>
+                file.type === "file" &&
+                /^paleo-quest-\d+(?:\.\d+)*\.apk$/.test(file.name),
+            )
+            .sort((a, b) => {
+              const aVersion = versionParts(a.name);
+              const bVersion = versionParts(b.name);
+              for (let i = 0; i < Math.max(aVersion.length, bVersion.length); i++) {
+                const difference = (bVersion[i] || 0) - (aVersion[i] || 0);
+                if (difference) return difference;
+              }
+              return 0;
+            })[0];
           if (!apk) {
-            throw new Error("У останньому релізі поки немає APK для завантаження.");
+            throw new Error("У папці release поки немає APK потрібного формату.");
           }
 
-          releaseStatus.textContent = `Остання версія: ${release.tag_name}`;
+          const version = versionParts(apk.name).join(".");
+          releaseStatus.textContent = `Остання версія: ${version}`;
           const link = document.createElement("a");
-          link.href = apk.browser_download_url;
-          link.textContent = `Завантажити APK ${apk.name.match(/\d+(?:\.\d+)+/)[0]}`;
+          link.href = apk.download_url;
+          link.textContent = `Завантажити APK ${version}`;
           downloads.append(link);
         })
         .catch((error) => {

@@ -54,16 +54,38 @@
   <body>
     <main>
       <h1>PaleoQuest</h1>
-      <p>Сторінка завантаження офіційних збірок PaleoQuest.</p>
-      <div class="downloads">
-        <a href="https://github.com/kuric/paleolearner/releases/latest">
-          Перейти до останнього релізу
-        </a>
-        <a href="https://github.com/kuric/paleolearner/raw/refs/heads/main/release/paleo-quest-0.0.1.apk">
-          Завантажити APK 0.0.1
-        </a>
-      </div>
+      <p id="release-status" aria-live="polite">Завантажую актуальний реліз…</p>
+      <div class="downloads" id="downloads"></div>
       <a class="secondary" href="https://github.com/kuric/paleolearner">Вихідний код проєкту</a>
     </main>
+    <script>
+      const releaseStatus = document.querySelector("#release-status");
+      const downloads = document.querySelector("#downloads");
+
+      fetch("https://api.github.com/repos/kuric/paleolearner/releases/latest")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Не вдалося отримати інформацію про останній реліз.");
+          }
+          return response.json();
+        })
+        .then((release) => {
+          const apk = release.assets.find((asset) =>
+            /^paleo-quest-\d+(?:\.\d+)*\.apk$/.test(asset.name),
+          );
+          if (!apk) {
+            throw new Error("У останньому релізі поки немає APK для завантаження.");
+          }
+
+          releaseStatus.textContent = `Остання версія: ${release.tag_name}`;
+          const link = document.createElement("a");
+          link.href = apk.browser_download_url;
+          link.textContent = `Завантажити APK ${apk.name.match(/\d+(?:\.\d+)+/)[0]}`;
+          downloads.append(link);
+        })
+        .catch((error) => {
+          releaseStatus.textContent = error.message;
+        });
+    </script>
   </body>
 </html>

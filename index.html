@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PaleoQuest — завантаження</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: #10151b;
+        color: #f4f7f8;
+      }
+      main {
+        width: min(42rem, calc(100% - 3rem));
+        text-align: center;
+      }
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: #b9c5cc;
+      }
+      .downloads {
+        display: grid;
+        gap: 0.75rem;
+        margin: 2rem 0;
+      }
+      a {
+        display: block;
+        padding: 1rem;
+        border: 1px solid #33434d;
+        border-radius: 0.75rem;
+        background: #182229;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      a:hover {
+        border-color: #77b8d5;
+        background: #1d2b33;
+      }
+      .secondary {
+        color: #88b6cd;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PaleoQuest</h1>
+      <p>Сторінка завантаження офіційних збірок PaleoQuest.</p>
+      <div class="downloads">
+        <a href="https://github.com/kuric/paleolearner/releases/latest">
+          Перейти до останнього релізу
+        </a>
+        <a href="https://github.com/kuric/paleolearner/releases/latest/download/paleo-quest-0.0.1-release.apk">
+          Завантажити release APK
+        </a>
+        <a href="https://github.com/kuric/paleolearner/releases/latest/download/paleo-quest-0.0.1.apk">
+          Завантажити APK 0.0.1
+        </a>
+        <a href="https://github.com/kuric/paleolearner/releases/latest/download/paleo-quest-0.0.1-release-unsigned.apk">
+          Завантажити unsigned APK
+        </a>
+      </div>
+      <a class="secondary" href="https://github.com/kuric/paleolearner">Вихідний код проєкту</a>
+    </main>
+  </body>
+</html>

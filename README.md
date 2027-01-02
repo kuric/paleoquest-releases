@@ -1,7 +1,8 @@
 # PaleoQuest / Aynu Itak Releases
 
-Сторінка завантаження та пакети офіційних релізів:
+Сторінка має нову адресу та автоматично перенаправляє до офіційного сайту:
 
-- Публічна сторінка: https://kuric.github.io/paleoquest-releases/
+- Переадресація: https://kuric.github.io/paleoquest-releases/
+- Новий сайт: https://kuric.github.io/aynuitak/
 - Репозиторій застосунку: https://github.com/kuric/aynuitak
 - Релізи застосунку: https://github.com/kuric/aynuitak/releases

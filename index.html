@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PaleoQuest — завантаження</title>
+    <title>Aynu Itak — завантаження</title>
     <style>
       :root {
         color-scheme: dark;
@@ -53,21 +53,23 @@
   </head>
   <body>
     <main>
-      <h1>PaleoQuest</h1>
+      <h1>Aynu Itak</h1>
       <p id="release-status" aria-live="polite">Шукаю найновіший APK…</p>
       <div class="downloads" id="downloads"></div>
-      <a class="secondary" href="https://github.com/kuric/paleolearner">Вихідний код проєкту</a>
+      <a class="secondary" href="https://github.com/kuric/aynuitak">Вихідний код проєкту</a>
     </main>
     <script>
       const releaseStatus = document.querySelector("#release-status");
       const downloads = document.querySelector("#downloads");
 
+      const apkPattern = /^(?:aynu-itak|paleo-quest)-(\d+(?:\.\d+)*)(?:-release)?\.apk$/;
+
       const versionParts = (filename) =>
-        filename.match(/^paleo-quest-(\d+(?:\.\d+)*)\.apk$/)[1]
+        filename.match(apkPattern)[1]
           .split(".")
           .map(Number);
 
-      fetch("https://api.github.com/repos/kuric/paleolearner/contents/release")
+      fetch("https://api.github.com/repos/kuric/aynuitak/contents/release")
         .then((response) => {
           if (!response.ok) {
             throw new Error("Не вдалося отримати список файлів збірки.");
@@ -77,9 +79,7 @@
         .then((files) => {
           const apk = files
             .filter(
-              (file) =>
-                file.type === "file" &&
-                /^paleo-quest-\d+(?:\.\d+)*\.apk$/.test(file.name),
+              (file) => file.type === "file" && apkPattern.test(file.name),
             )
             .sort((a, b) => {
               const aVersion = versionParts(a.name);
